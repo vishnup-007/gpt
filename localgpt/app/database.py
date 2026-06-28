@@ -14,3 +14,10 @@ session_local = sessionmaker(
 )
 
 Base = declarative_base()
+
+def get_db():
+    db = session_local()
+    try:
+        yield db
+    finally:
+        db.close()
